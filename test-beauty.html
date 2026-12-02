@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Beauty Theme Test — Light SPA Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="./app/styles/main.css?v=test-beauty-2">
+<link rel="stylesheet" href="./app/styles/beauty-premium.css?v=ELITE_ARTDECO_2">
+<style>
+body { margin: 0; padding: 40px 20px; min-height: 100vh; }
+.test-label { position: fixed; top: 10px; left: 10px; background: #c9a96e; color: #fff; padding: 8px 14px; border-radius: 8px; font-family: monospace; font-size: 12px; z-index: 9999; }
+.test-section { margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.test-section h2 { color: #3d2e3e; font-family: Georgia, serif; border-bottom: 2px solid #c9a96e; padding-bottom: 8px; margin-bottom: 20px; }
+</style>
+</head>
+<body data-theme="beauty">
+
+<div class="test-label">BEAUTY THEME TEST — body[data-theme="beauty"] active</div>
+
+<div class="flow-screen">
+<div class="flow-container" style="padding: 32px;">
+
+<h2>Beauty Studio — Light SPA Premium Design</h2>
+
+<!-- SECTION: Typography -->
+<div class="test-section">
+  <h2>Typography</h2>
+  <div class="step-content">
+    <h3>Pick a service</h3>
+    <p style="color:#6b5973;">Text should be dark on light ivory background. Headings use elegant serif.</p>
+  </div>
+</div>
+
+<!-- SECTION: Service Cards -->
+<div class="test-section">
+  <h2>Service Cards (Option Cards)</h2>
+  <div class="option-grid" style="grid-template-columns: 1fr;">
+    <button class="option-card" data-option-value="manicure">
+      <span class="opt-label">Манікюр + покриття</span>
+      <span class="opt-desc">90 хв • від 650 грн</span>
+    </button>
+    <button class="option-card" data-option-value="eyebrow">
+      <span class="opt-label">Корекція брів</span>
+      <span class="opt-desc">40 хв • від 350 грн</span>
+    </button>
+    <button class="option-card selected" data-option-value="lash">
+      <span class="opt-label">Наращування вій</span>
+      <span class="opt-desc">120 хв • від 1200 грн</span>
+    </button>
+    <button class="option-card" data-option-value="facial">
+      <span class="opt-label">Догляд обличчя</span>
+      <span class="opt-desc">60 хв • від 800 грн</span>
+    </button>
+  </div>
+  <p style="margin-top:12px;font-size:0.8rem;color:#a196ab;">Hover any card to see gold glow effect.</p>
+</div>
+
+<!-- SECTION: Calendar -->
+<div class="test-section">
+  <h2>Date Picker</h2>
+  <div class="calendar-week-tabs">
+    <button class="week-tab active">11–17 серпня</button>
+    <button class="week-tab">18–24 серпня</button>
+  </div>
+  <div class="date-grid">
+    <button class="date-cell unavailable" disabled><span>Пн</span><strong>11</strong></button>
+    <button class="date-cell"><span>Вт</span><strong>12</strong></button>
+    <button class="date-cell selected"><span>Ср</span><strong>13</strong></button>
+    <button class="date-cell"><span>Чт</span><strong>14</strong></button>
+    <button class="date-cell unavailable" disabled><span>Пт</span><strong>15</strong></button>
+  </div>
+</div>
+
+<!-- SECTION: Time Slots -->
+<div class="test-section">
+  <h2>Time Slots</h2>
+  <div class="time-grid">
+    <button class="time-slot unavailable" disabled>09:00</button>
+    <button class="time-slot">10:00</button>
+    <button class="time-slot selected">11:30</button>
+    <button class="time-slot">14:00</button>
+  </div>
+</div>
+
+<!-- SECTION: Progress Bar -->
+<div class="test-section">
+  <h2>Progress Bar</h2>
+  <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+  <p class="step-label">Крок 2 з 4</p>
+</div>
+
+<!-- SECTION: Buttons -->
+<div class="test-section">
+  <h2>Action Buttons</h2>
+  <button class="btn-secondary" style="margin-right:16px;">Назад</button>
+  <button class="btn-primary">Далі →</button>
+</div>
+
+<!-- SECTION: Contact Form -->
+<div class="test-section">
+  <h2>Contact Form Inputs</h2>
+  <div class="contact-form">
+    <label>Ваше ім'я</label>
+    <input type="text" placeholder="Олена">
+    <label>Телефон</label>
+    <input type="tel" placeholder="+380 XX XXX XX XX">
+  </div>
+</div>
+
+<div style="margin-top:40px;padding-top:24px;border-top:1px solid rgba(236,212,180,0.3);font-size:0.8rem;color:#a196ab;">
+<strong>Premium Beauty SPA Theme Checklist:</strong><br>
+✅ Soft ivory background (#faf7f4) with rose bokeh orbs<br>
+✅ Dark text (#3d2e3e) for readability on light bg<br>
+✅ Cards: cream gradient, gold hover glow, shimmer effect<br>
+✅ Selected state: soft rose-gold gradient<br>
+✅ Typography: elegant serif headings with gold underline<br>
+✅ Icons (💅✨👁️🌸) appear inline with card labels via ::before<br>
+✅ Progress bar: rose → champagne gold gradient<br>
+✅ Buttons: premium rose-gold gradient with pearl highlight<br>
+</div>
+
+</div></div>
+
+<script>
+// Add ambient class for floating orbs effect
+document.body.classList.add('beauty-ambient');
+console.log('[TEST] Beauty theme test page loaded. Body attributes:', document.body.getAttribute('data-theme'), 'Classes:', document.body.className);
+</script>
+</body>
+</html>

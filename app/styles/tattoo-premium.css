@@ -1,0 +1,373 @@
+/* ===================================================================
+   TATTOO THEME — "Ink & Flash"
+
+   Black-and-white ink identity. NO neon.
+   Background: tattoo flash sheets scattered on dark leather —
+   the studio's design wall, straight from the reference.
+
+   =================================================================== */
+
+/* === BODY LEVEL — Ink Black + Flash Wall === */
+
+body[data-theme="tattoo"] {
+  background-color: #0a0a0a !important;
+
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #141414;
+  --bg-card: rgba(18, 18, 18, 0.92);
+  --text-primary: #f2f2f2 !important;       /* paper white */
+  --text-secondary: #b5b5b5;                /* graphite */
+  --text-muted: rgba(181, 181, 181, 0.45);
+  --accent-start: #ffffff;                  /* ink white */
+  --accent-end: #d9d9d9;
+  --accent-glow: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(255, 255, 255, 0.22);
+}
+
+/* Ambient background — the flash-sheet wall (user-provided reference) */
+body[data-theme="tattoo"]::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -3; pointer-events: none;
+  background:
+    /* Readability gradient — keep the flash visible but dimmed */
+    linear-gradient(180deg, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.55) 45%, rgba(10,10,10,0.82) 100%),
+    /* The flash-sheet photograph */
+    url('../../assets/tattoo-flash.png') center 30% / cover no-repeat,
+    /* Fallback if offline */
+    linear-gradient(to bottom, #0a0a0a, #141414);
+}
+
+/* Paper grain overlay — subtle, like ink on paper */
+body[data-theme="tattoo"]::after {
+  content: '';
+  position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: 0.25;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.8' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.10'/%3E%3C/svg%3E");
+}
+
+/* === FLOW SCREEN — Quiet Vignette === */
+
+body[data-theme="tattoo"] .flow-screen { position: relative; }
+
+/* Soft vignette — like a spotlight on the work table */
+body[data-theme="tattoo"] .flow-screen::before,
+body.tattoo-ambient .flow-screen::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0,0,0,0.35) 100%);
+}
+
+/* Slow drift of the flash wall — barely perceptible */
+body[data-theme="tattoo"] .flow-screen::after,
+body.tattoo-ambient .flow-screen::after {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle at 50% 120%, rgba(255,255,255,0.04) 0%, transparent 55%);
+  animation: tattooWallDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes tattooWallDrift {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-24px); }
+}
+
+/* === FLOW CONTAINER — Ink Panel === */
+
+body[data-theme="tattoo"] .flow-container {
+  position: relative;
+  background: rgba(10, 10, 10, 0.94);
+  backdrop-filter: blur(36px) saturate(1.1);
+  border-radius: 4px !important;         /* Sharp corners — raw */
+  border-left: 3px solid rgba(255,255,255,0.45);  /* White ink line */
+  box-shadow:
+    0 40px 120px rgba(0,0,0,0.7),
+    0 8px 32px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* White ink line at top — like a drawn stroke */
+body[data-theme="tattoo"] .flow-container::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 20%; right: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+}
+
+/* === TYPOGRAPHY — Monospace + Raw === */
+
+body[data-theme="tattoo"] .flow-screen h2 {
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #f2f2f2;
+  text-shadow: none;
+  font-size: 1.4rem;
+  padding-bottom: 16px;
+  position: relative;
+}
+
+/* White ink underline */
+body[data-theme="tattoo"] .flow-screen h2::after {
+  content: '';
+  display: block;
+  width: 80px; height: 3px; margin-top: 14px;
+  background: #ffffff;
+}
+
+body[data-theme="tattoo"] .step-content h3 {
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  margin-bottom: 24px;
+}
+
+/* === OPTION CARDS — Flash Sheets === */
+
+body[data-theme="tattoo"] .option-card {
+  position: relative; overflow: hidden;
+  background: rgba(18,18,18,0.92) !important;
+  border-radius: 2px !important;         /* Almost sharp corners */
+  border-left: 3px solid rgba(255,255,255,0.35) !important;  /* White ink bar */
+  color: #f2f2f2 !important;
+  padding: 20px 24px !important;
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.04) !important;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+
+/* Hover — white ink emphasis */
+body[data-theme="tattoo"] .option-card:hover {
+  background: rgba(26,26,26,0.96) !important;
+  border-left-color: #ffffff !important;
+  transform: translateX(4px);            /* Slide right — raw feel */
+  box-shadow:
+    0 8px 36px rgba(0,0,0,0.5),
+    0 0 20px rgba(255,255,255,0.08) !important;
+}
+
+/* Selected — white ink fill */
+body[data-theme="tattoo"] .option-card.selected {
+  background: linear-gradient(90deg, rgba(255,255,255,0.14), rgba(18,18,18,0.92)) !important;
+  border-left-color: #ffffff !important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.45),
+    0 4px 28px rgba(0,0,0,0.4) !important;
+}
+
+/* Pin detail on hover — like pinning a flash sheet */
+body[data-theme="tattoo"] .option-card::after {
+  content: '';
+  position: absolute; top: -6px; right: 12px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle, #ffffff, #b5b5b5);
+  opacity: 0; transition: all 0.3s ease-out;
+}
+
+body[data-theme="tattoo"] .option-card:hover::after { opacity: 1; }
+
+/* === SERVICE ICONS — Minimalist CSS (NO EMOJI!) === */
+
+body[data-theme="tattoo"] .option-card { flex-direction: row !important; align-items: center !important; gap: 16px !important; }
+
+body[data-theme="tattoo"] .option-card::before {
+  font-size: 0 !important; /* hide emoji */
+  width: 42px; height: 42px; flex-shrink: 0;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Needle icon */
+body[data-theme="tattoo"] .option-card[data-option-value*="needle"]::before,
+body[data-theme="tattoo"] .option-card[data-option-value*="tattoo"]::before {
+  content: ''; position: relative;
+}
+
+body[data-theme="tattoo"] .option-card[data-option-value*="needle"]::after,
+body[data-theme="tattoo"] .option-card[data-option-value*="tattoo"]::after {
+  content: ''; position: absolute; left: 16px; top: 50%; width: 10px; height: 2px;
+  background: #ffffff; transform: rotate(-45deg) translateY(-50%);
+}
+
+/* Skull icon */
+body[data-theme="tattoo"] .option-card[data-option-value*="skull"]::before {
+  content: ''; position: relative;
+}
+
+body[data-theme="tattoo"] .option-card[data-option-value*="skull"]::after {
+  content: ''; position: absolute; left: 14px; top: 50%; width: 12px; height: 10px;
+  border: 2px solid #ffffff; border-radius: 6px 6px 4px 4px; transform: translateY(-50%);
+}
+
+/* Rose icon */
+body[data-theme="tattoo"] .option-card[data-option-value*="rose"]::before {
+  content: ''; position: relative;
+}
+
+body[data-theme="tattoo"] .option-card[data-option-value*="rose"]::after {
+  content: ''; position: absolute; left: 16px; top: 50%; width: 8px; height: 8px;
+  background: #ffffff; border-radius: 50% 50% 0 50%; transform: rotate(-45deg) translateY(-50%);
+}
+
+/* Flame icon */
+body[data-theme="tattoo"] .option-card[data-option-value*="flame"]::before {
+  content: ''; position: relative;
+}
+
+body[data-theme="tattoo"] .option-card[data-option-value*="flame"]::after {
+  content: ''; position: absolute; left: 14px; top: 50%; width: 12px; height: 6px;
+  border-top: 2px solid #ffffff; border-radius: 50% 50% 0 0; transform: translateY(-50%);
+}
+
+/* === DATE CELLS — Ink Pills === */
+
+body[data-theme="tattoo"] .date-cell {
+  background: rgba(18,18,18,0.92) !important;
+  border-radius: 4px !important;         /* Sharp corners */
+  border-left: 2px solid rgba(255,255,255,0.2) !important;
+  color: #f2f2f2 !important;
+}
+
+body[data-theme="tattoo"] .date-cell:hover:not(.unavailable) {
+  background: rgba(26,26,26,0.96) !important;
+  border-left-color: rgba(255,255,255,0.45) !important;
+}
+
+body[data-theme="tattoo"] .date-cell.selected {
+  background: #ffffff !important;
+  border-left-color: transparent !important;
+  color: #0a0a0a !important; font-weight: 700;
+  box-shadow: 0 4px 24px rgba(255,255,255,0.25) !important;
+}
+
+/* === WEEK TABS — Raw === */
+
+body[data-theme="tattoo"] .week-tab {
+  background: rgba(18,18,18,0.92) !important;
+  border-radius: 2px !important;         /* Sharp corners */
+  color: #b5b5b5 !important;
+  font-family: 'Courier New', monospace;
+}
+
+body[data-theme="tattoo"] .week-tab.active {
+  background: #ffffff !important;
+  color: #0a0a0a !important; font-weight: 700;
+  box-shadow: 0 4px 20px rgba(255,255,255,0.2);
+}
+
+/* === TIME SLOTS — Sharp === */
+
+body[data-theme="tattoo"] .time-slot {
+  background: rgba(18,18,18,0.92) !important;
+  border-radius: 4px !important;
+  color: #f2f2f2 !important;
+}
+
+body[data-theme="tattoo"] .time-slot:hover:not(.unavailable) {
+  background: rgba(26,26,26,0.96) !important;
+  border-color: rgba(255,255,255,0.35) !important;
+}
+
+body[data-theme="tattoo"] .time-slot.selected {
+  background: #ffffff !important;
+  color: #0a0a0a !important; font-weight: 700;
+  box-shadow: 0 3px 18px rgba(255,255,255,0.2);
+}
+
+/* === BUTTONS — Ink White with Press Animation === */
+
+body[data-theme="tattoo"] .btn-primary {
+  background: #ffffff !important;
+  color: #0a0a0a !important; font-weight: 700;
+  border-radius: 2px !important;         /* Sharp corners */
+  letter-spacing: 0.1em; border: none !important;
+  font-family: 'Courier New', monospace; text-transform: uppercase;
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.4),
+    0 8px 32px rgba(0,0,0,0.3) !important;
+  transition: all 0.25s cubic-bezier(0.16,1,0.3,1);
+}
+
+body[data-theme="tattoo"] .btn-primary:hover {
+  transform: translateX(4px) scale(1.02);   /* Slide right + subtle grow */
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.5),
+    0 16px 48px rgba(0,0,0,0.4) !important;
+}
+
+body[data-theme="tattoo"] .btn-primary:active {
+  transform: translateX(1px) scale(0.97);    /* Press down feel */
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.4) !important;
+}
+
+body[data-theme="tattoo"] .btn-secondary {
+  background: transparent !important;
+  border: 1px solid rgba(255,255,255,0.35) !important;
+  color: #b5b5b5 !important;
+  border-radius: 2px !important;
+  font-family: 'Courier New', monospace; text-transform: uppercase; letter-spacing: 0.1em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: all 0.25s cubic-bezier(0.16,1,0.3,1);
+}
+
+body[data-theme="tattoo"] .btn-secondary:hover {
+  background: rgba(18,18,18,0.95) !important;
+  border-color: #ffffff !important;
+  color: #f2f2f2 !important;
+  transform: translateX(2px) scale(1.01);
+}
+
+body[data-theme="tattoo"] .btn-secondary:active {
+  transform: translateX(0) scale(0.98);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.25) !important;
+}
+
+/* === PROGRESS BAR — White Ink Line === */
+
+body[data-theme="tattoo"] .progress-fill {
+  background: #ffffff !important;
+  box-shadow: 0 2px 12px rgba(255,255,255,0.2);
+}
+
+/* === STEP LABEL — White Uppercase === */
+
+body[data-theme="tattoo"] .step-label {
+  color: rgba(255,255,255,0.65) !important;
+  letter-spacing: 0.25em; font-size: 0.65rem;
+}
+
+/* === BACK BUTTON — Raw Pill === */
+
+body[data-theme="tattoo"] .back-btn {
+  background: rgba(18,18,18,0.92) !important;
+  border-radius: 2px !important;         /* Sharp corners */
+  color: #b5b5b5 !important;
+  border-color: rgba(255,255,255,0.2) !important;
+}
+
+body[data-theme="tattoo"] .back-btn:hover {
+  background: rgba(26,26,26,0.96) !important;
+  color: #ffffff !important;
+}
+
+/* === CONTACT FORM INPUTS — Dark Ink Fields === */
+
+body[data-theme="tattoo"] .contact-form input,
+body.tattoo-ambient .contact-form input {
+  background: rgba(18,18,18,0.92) !important;
+  color: #f2f2f2 !important;
+  border-left: 3px solid rgba(255,255,255,0.25) !important;
+  border-radius: 2px !important;         /* Sharp corners */
+}
+
+body[data-theme="tattoo"] .contact-form input:focus,
+body.tattoo-ambient .contact-form input:focus {
+  border-left-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.12) !important;
+}

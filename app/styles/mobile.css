@@ -1,0 +1,236 @@
+/* ===================================================================
+   MOBILE LAYER — Directless Business OS Showcase
+   Loaded LAST so it wins over the theme files' !important rules.
+   One clean breakpoint (768px) + a small-phone refinement (480px).
+   This is the single source of truth for the mobile experience —
+   it supersedes the scattered @media blocks in main.css / themes.
+   =================================================================== */
+
+/* ---- Foundation: safe-area + fluid type tokens ---- */
+:root {
+  --safe-x: env(safe-area-inset-left, 0px);
+  --safe-y: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --tap: 44px;                 /* minimum touch target */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* ===================================================================
+   ≤ 768px — phones & small tablets
+   =================================================================== */
+@media (max-width: 768px) {
+
+  /* ---- Header: compact + hamburger ---- */
+  .app-header {
+    padding: 10px calc(16px + var(--safe-x));
+    background: rgba(5,8,22,0.92) !important;   /* solid on mobile for legibility */
+    backdrop-filter: blur(18px) saturate(1.3);
+  }
+  .logo { font-size: 1.15rem; }
+  .logo-d { width: 34px; height: 34px; }
+
+  /* Hamburger button (added in renderHeader) */
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap); height: var(--tap);
+    border-radius: 12px;
+    border: 1px solid rgba(96,165,250,0.35);
+    background: rgba(37,99,235,0.12);
+    color: #cfe0ff;
+    cursor: pointer;
+    padding: 0;
+    flex: 0 0 auto;
+  }
+  .menu-toggle svg { width: 24px; height: 24px; display: block; }
+  .menu-toggle .icon-close { display: none; }
+  .app-header.menu-open .menu-toggle .icon-open { display: none; }
+  .app-header.menu-open .menu-toggle .icon-close { display: block; }
+
+  /* Nav collapses into a dropdown panel */
+  .header-nav {
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 16px calc(16px + var(--safe-b));
+    background: rgba(5,8,22,0.98);
+    backdrop-filter: blur(20px) saturate(1.3);
+    border-bottom: 1px solid rgba(96,165,250,0.25);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.5);
+    display: none;
+    z-index: 99;
+  }
+  .app-header.menu-open .header-nav { display: flex; }
+
+  .header-nav a:not(.instagram-link) {
+    padding: 12px 16px;
+    font-size: 1rem;
+    min-height: var(--tap);
+    display: flex;
+    align-items: center;
+  }
+  .header-nav a:not(.instagram-link):active {
+    color: #2563EB;
+    background: rgba(37,99,235,0.14);
+  }
+  .instagram-link {
+    width: var(--tap); height: var(--tap);
+    margin: 6px 0 0;
+    align-self: flex-start;
+  }
+  .lang-switcher, .device-switcher {
+    margin-left: 0;
+    margin-top: 8px;
+    justify-content: flex-start;
+  }
+  .flag-btn { width: var(--tap); height: var(--tap); }
+  .device-btn { width: var(--tap); height: var(--tap); font-size: 18px; }
+
+  /* ---- Showcase container: tighter gutters ---- */
+  .showcase { padding: 28px 18px 64px; }
+  .neon-divider { margin: 20px 0; }
+
+  /* ---- Hero: single column, fluid type ---- */
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero-visual { display: none; }
+  .hero-title { font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.12; }
+  .hero-subtitle { font-size: clamp(0.98rem, 3.6vw, 1.1rem); }
+  .hero-badge { font-size: 0.72rem; padding: 7px 14px; }
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hero-actions .btn-primary { width: 100%; justify-content: center; }
+
+  /* ---- Video + PCB frame: scale down, keep centered, no overlap ---- */
+  .showcase-video-section { padding: 24px 0 24px; margin-bottom: 24px; }
+  .showcase-video-wrap {
+    width: min(88vw, 420px);
+    border-radius: 12px;
+  }
+  .video-pcb-frame {
+    width: calc(min(88vw, 420px) + 44px);
+    height: calc(min(88vw, 420px) + 44px);
+  }
+  .video-controls { padding: 10px 12px; }
+  .video-mute-btn { width: var(--tap); height: var(--tap); }
+  .video-volume {
+    height: 6px;
+    max-width: 150px;
+    background: rgba(255,255,255,0.4);
+  }
+  .video-volume::-webkit-slider-thumb { width: 22px; height: 22px; }
+  .video-volume::-moz-range-thumb { width: 22px; height: 22px; }
+
+  /* ---- Filter bar: full-width scrollable chips ---- */
+  .filter-bar {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 4px 2px 12px;
+    margin-bottom: 28px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    flex: 0 0 auto;
+    padding: 11px 20px;
+    min-height: var(--tap);
+    font-size: 0.9rem;
+  }
+
+  /* ---- Scenario cards: 3 visible (1 front + 2 peeking), swipe + arrows ---- */
+  .scenarios-carousel { padding: 0 8px; margin-bottom: 48px; }
+  .scenarios-carousel .scenarios-grid {
+    gap: 16px;
+    padding: 4px 2px 16px;
+    scroll-snap-type: x mandatory;
+  }
+  .scenarios-carousel .scenario-card {
+    flex: 0 0 58vw;
+    max-width: 280px;
+    scroll-snap-align: center;
+    padding: 24px 20px;
+  }
+  .scenario-card { padding: 24px 20px; }
+  /* Arrows work on mobile too (48px tap targets) */
+  .carousel-arrow { display: flex; }
+  .carousel-arrow-left { left: 2px; }
+  .carousel-arrow-right { right: 2px; }
+
+  /* ---- Buttons: full-width, big touch targets ---- */
+  .btn-primary, .btn-secondary {
+    min-height: var(--tap);
+    padding: 14px 24px;
+    font-size: 1rem;
+  }
+  .demo-btn {
+    min-height: var(--tap);
+    padding: 13px 24px;
+    font-size: 0.95rem;
+  }
+  .flow-actions {
+    flex-direction: column-reverse;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .flow-actions .btn-primary,
+  .flow-actions .btn-secondary { width: 100%; justify-content: center; }
+
+  /* ---- Booking flow inputs: 16px (no iOS zoom), 48px tall ---- */
+  .lead-field { margin-bottom: 18px; }
+  .lead-field label { font-size: 0.72rem; margin-bottom: 8px; }
+  .lead-field input,
+  .lead-field select,
+  .lead-field textarea {
+    font-size: 16px;
+    padding: 14px 16px;
+    min-height: 50px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .lead-form-grid { grid-template-columns: 1fr; gap: 0; }
+  .channel-chips { gap: 8px; }
+  .channel-chip { min-height: var(--tap); padding: 10px 16px; }
+
+  /* ---- Progress dots: compact, tappable ---- */
+  .progress-dot { min-height: 40px; padding: 8px 12px; }
+  .progress-dot .dot-label { display: none; }
+
+  /* ---- CTA sections: full-width buttons ---- */
+  .cta-btn, .mapper-btn { width: 100%; justify-content: center; }
+  .lead-cta-hero { padding: 32px 20px 36px; }
+  .lead-request-panel { padding: 32px 20px; }
+
+  /* ---- Touch feedback: :active replaces :hover ---- */
+  .scenario-card:active { transform: scale(0.985); }
+  .btn-primary:active { transform: translateY(-1px) scale(0.99); }
+  .filter-btn:active { background: rgba(37,99,235,0.28); color: #fff; }
+
+  /* ---- Reduced motion on touch devices ---- */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+}
+
+/* ===================================================================
+   ≤ 480px — small phones (refinements)
+   =================================================================== */
+@media (max-width: 480px) {
+  .showcase { padding: 22px 14px 56px; }
+  .hero-title { font-size: clamp(1.7rem, 7.5vw, 2.2rem); }
+  .scenarios-carousel .scenario-card { flex-basis: 58vw; }
+  .scenario-card { padding: 22px 18px; }
+  .video-pcb-frame { width: calc(min(88vw, 420px) + 30px); height: calc(min(88vw, 420px) + 30px); }
+  .flow-actions .btn-primary { padding: 16px 24px; font-size: 1.05rem; }
+  .logo span { display: none; }   /* icon-only logo to save header space */
+  .logo { gap: 0; }
+}

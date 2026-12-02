@@ -1,0 +1,390 @@
+/* ===================================================================
+   BAR-PUB THEME — "Warm Amber Lounge"
+   
+   Based on premium gastropubs and craft beer lounges: dark wood walls,
+   warm amber lighting, cozy atmosphere with subtle luxury touches.
+   
+   Reference: The Alchemist London, Dead Rabbit NYC, Craft & Cork Berlin
+   
+   =================================================================== */
+
+/* === BODY LEVEL — Dark Wood Background === */
+
+body[data-theme="barpub"] {
+  background-color: #120a05 !important;
+  
+  --bg-primary: #120a05;
+  --bg-secondary: #1c140d;
+  --bg-card: rgba(28, 20, 13, 0.9);
+  --text-primary: #f0e6d8 !important;       /* warm cream */
+  --text-secondary: #d4c5b0;                /* amber-tinted gray */
+  --text-muted: rgba(212, 197, 176, 0.4);
+  --accent-start: #f59e0b;                  /* warm amber */
+  --accent-end: #d4a24c;                    /* champagne gold */
+  --accent-glow: rgba(245, 158, 11, 0.35);
+  --border-subtle: rgba(245, 158, 11, 0.18);
+}
+
+/* Ambient background — the barrel cellar (user-provided reference) + amber light */
+body[data-theme="barpub"]::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -3; pointer-events: none;
+  background:
+    /* Amber bar lamps — warm overhead lighting */
+    radial-gradient(circle at 18% 15%, rgba(245,158,11,0.18) 0%, transparent 50%),
+    radial-gradient(circle at 82% 22%, rgba(212,162,76,0.14) 0%, transparent 45%),
+    /* Readability gradient — keep the barrels visible but dimmed */
+    linear-gradient(180deg, rgba(18,10,5,0.72) 0%, rgba(18,10,5,0.55) 45%, rgba(18,10,5,0.82) 100%),
+    /* The barrel-cellar photograph — wood + metal bands */
+    url('../../assets/bar-cellar.png') center 40% / cover no-repeat,
+    /* Fallback if offline */
+    linear-gradient(to bottom, #120a05, #1c140d);
+}
+
+/* Wood grain texture overlay — subtle bar wall feel */
+body[data-theme="barpub"]::after {
+  content: '';
+  position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: 0.3;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='0.10'/%3E%3C/svg%3E");
+}
+
+/* === FLOW SCREEN — Warm Edge Lighting === */
+
+body[data-theme="barpub"] .flow-screen { position: relative; }
+
+/* Vertical amber lighting strips at edges — like bar wall sconces */
+body[data-theme="barpub"] .flow-screen::before,
+body.barpub-ambient .flow-screen::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: 
+    linear-gradient(to right, transparent 0%, rgba(245,158,11,0.1) 16%, rgba(245,158,11,0.05) 20%, transparent 26%),
+    linear-gradient(to left, transparent 0%, rgba(245,158,11,0.1) 16%, rgba(245,158,11,0.05) 20%, transparent 26%);
+}
+
+/* Floating amber orbs — warm bar lighting */
+body[data-theme="barpub"] .flow-screen::after,
+body.barpub-ambient .flow-screen::after {
+  content: '';
+  position: fixed; inset: -50px; z-index: -1; pointer-events: none; opacity: 0.6;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(245,158,11,0.22) 0%, transparent 90px),
+    radial-gradient(circle at 80% 40%, rgba(212,162,76,0.18) 0%, transparent 80px),
+    radial-gradient(circle at 50% 78%, rgba(245,158,11,0.25) 0%, transparent 100px);
+  animation: barpubOrbsFloat 13s ease-in-out infinite alternate;
+}
+
+@keyframes barpubOrbsFloat {
+  0%   { transform: translateY(0) scale(1); }
+  50%  { transform: translateY(-28px) scale(1.05); }
+  100% { transform: translateY(22px) scale(0.97); }
+}
+
+/* === FLOW CONTAINER — Warm Glass Panel === */
+
+body[data-theme="barpub"] .flow-container {
+  position: relative;
+  background: rgba(18, 10, 5, 0.94);
+  backdrop-filter: blur(36px) saturate(1.2);
+  border-radius: 20px !important;         /* Warm rounded corners */
+  border-left: 3px solid rgba(245,158,11,0.3);   /* Amber accent on left edge */
+  box-shadow: 
+    0 40px 120px rgba(0,0,0,0.7),
+    0 8px 32px rgba(28,20,13,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* Amber light strip at top — like bar overhead lighting */
+body[data-theme="barpub"] .flow-container::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 25%; right: 25%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+  box-shadow: 0 0 8px rgba(245,158,11,0.4);
+}
+
+/* === TYPOGRAPHY — Elegant Warm Serif === */
+
+body[data-theme="barpub"] .flow-screen h2 {
+  font-family: 'Georgia', 'Palatino Linotype', serif;   /* Classic warm serif */
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: #f0e6d8;
+  text-shadow: none;
+  font-size: 1.7rem;
+  padding-bottom: 16px;
+  position: relative;
+}
+
+/* Amber underline — warm bar lighting accent */
+body[data-theme="barpub"] .flow-screen h2::after {
+  content: '';
+  display: block;
+  width: 80px; height: 2px; margin-top: 14px;
+  background: linear-gradient(90deg, #f59e0b, #d4a24c);
+}
+
+body[data-theme="barpub"] .step-content h3 {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.7rem;
+  color: rgba(245,158,11,0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  margin-bottom: 24px;
+}
+
+/* === OPTION CARDS — Warm Wood Panels === */
+
+body[data-theme="barpub"] .option-card {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(28,20,13,0.9), rgba(44,30,18,0.7)) !important;
+  border-radius: 14px !important;         /* Warm rounded corners */
+  border-left: 3px solid rgba(245,158,11,0.35) !important;   /* Amber accent bar */
+  color: #f0e6d8 !important;
+  padding: 20px 24px !important;
+  box-shadow: 
+    0 4px 20px rgba(0,0,0,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.04) !important;
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+
+/* Hover — amber glow ring + lift */
+body[data-theme="barpub"] .option-card:hover {
+  background: linear-gradient(135deg, rgba(28,20,13,0.95), rgba(44,30,18,0.8)) !important;
+  border-left-color: #f59e0b !important;
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 
+    0 12px 36px rgba(0,0,0,0.4),
+    0 0 0 3px rgba(245,158,11,0.25) !important;   /* Amber glow ring */
+}
+
+/* Selected — warm amber treatment */
+body[data-theme="barpub"] .option-card.selected {
+  background: linear-gradient(90deg, rgba(245,158,11,0.2), rgba(28,20,13,0.9)) !important;
+  border-left-color: #f59e0b !important;
+  box-shadow: 
+    0 0 0 3px rgba(245,158,11,0.3),
+    0 6px 28px rgba(0,0,0,0.3) !important;
+}
+
+/* Warm shimmer animation on hover */
+@keyframes barpubShimmer {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+
+body[data-theme="barpub"] .option-card:hover::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+  background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.06) 45%, transparent 65%);
+  background-size: 200% 100%;
+  animation: barpubShimmer 0.9s ease-out;
+}
+
+/* === SERVICE ICONS — Minimalist CSS (NO EMOJI!) === */
+
+body[data-theme="barpub"] .option-card { flex-direction: row !important; align-items: center !important; gap: 16px !important; }
+
+body[data-theme="barpub"] .option-card::before {
+  font-size: 0 !important; /* hide emoji */
+  width: 42px; height: 42px; flex-shrink: 0;
+  border-radius: 50%;         /* Circular for cozy feel */
+  background: rgba(245,158,11,0.12);
+  border: 1px solid rgba(245,158,11,0.3);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Hall icon — people gathering (for main hall / головна зала) */
+body[data-theme="barpub"] .option-card[data-option-value*="main"]::before,
+body[data-theme="barpub"] .option-card[data-option-value*="зал"]::before {
+  content: ''; position: relative;
+}
+
+body[data-theme="barpub"] .option-card[data-option-value*="main"]::after,
+body[data-theme="barpub"] .option-card[data-option-value*="зал"]::after {
+  content: ''; position: absolute; left: 16px; top: 50%; width: 8px; height: 4px;
+  background: #f59e0b; transform: translateY(-50%);
+  box-shadow: -6px -3px 0 rgba(245,158,11,0.5), 6px -3px 0 rgba(245,158,11,0.5);   /* Three people */
+}
+
+/* Beer glass icon — for bar area (зона baru / bar) */
+body[data-theme="barpub"] .option-card[data-option-value*="bar"]::before {
+  content: ''; position: relative;
+}
+
+body[data-theme="barpub"] .option-card[data-option-value*="bar"]::after {
+  content: ''; position: absolute; left: 15px; top: 50%; width: 12px; height: 14px;
+  border: 2px solid #f59e0b; border-radius: 0 0 6px 6px; transform: translateY(-50%);   /* Beer glass */
+}
+
+/* Quiet icon — table with peace (for quiet zone / тиха зона) */
+body[data-theme="barpub"] .option-card[data-option-value*="quiet"]::before,
+body[data-theme="barpub"] .option-card[data-option-value*="тиха"]::before {
+  content: ''; position: relative;
+}
+
+body[data-theme="barpub"] .option-card[data-option-value*="quiet"]::after,
+body[data-theme="barpub"] .option-card[data-option-value*="тиха"]::after {
+  content: ''; position: absolute; left: 13px; top: 50%; width: 16px; height: 8px;
+  border-top: 2px solid #f59e0b; border-radius: 4px; transform: translateY(-50%);   /* Table surface */
+}
+
+/* VIP icon — star badge (for vip lounge) */
+body[data-theme="barpub"] .option-card[data-option-value*="vip"]::before {
+  content: ''; position: relative;
+}
+
+body[data-theme="barpub"] .option-card[data-option-value*="vip"]::after {
+  content: ''; position: absolute; left: 16px; top: 50%; width: 8px; height: 4px;
+  background: #f59e0b; transform: rotate(45deg) translateY(-50%);   /* Star shape */
+}
+
+/* === DATE CELLS — Warm Rounded Pills === */
+
+body[data-theme="barpub"] .date-cell {
+  background: rgba(28,20,13,0.9) !important;
+  border-radius: 14px !important;         /* Warm rounded corners */
+  border-left: 2px solid rgba(245,158,11,0.2) !important;
+  color: #f0e6d8 !important;
+}
+
+body[data-theme="barpub"] .date-cell:hover:not(.unavailable) {
+  background: rgba(38,26,16,0.95) !important;
+  border-left-color: rgba(245,158,11,0.4) !important;
+}
+
+body[data-theme="barpub"] .date-cell.selected {
+  background: linear-gradient(90deg, #f59e0b, #d4a24c) !important;
+  border-left-color: transparent !important;
+  color: #120a05 !important; font-weight: 600;
+  box-shadow: 0 4px 24px rgba(245,158,11,0.3) !important;
+}
+
+/* === WEEK TABS — Warm Pills === */
+
+body[data-theme="barpub"] .week-tab {
+  background: rgba(28,20,13,0.9) !important;
+  border-radius: 999px !important;         /* Pill-shaped for cozy feel */
+  color: #d4c5b0 !important;
+}
+
+body[data-theme="barpub"] .week-tab.active {
+  background: linear-gradient(90deg, #f59e0b, #d4a24c) !important;
+  color: #120a05 !important; font-weight: 600;
+  box-shadow: 0 4px 20px rgba(245,158,11,0.3);
+}
+
+/* === TIME SLOTS — Warm Rounded === */
+
+body[data-theme="barpub"] .time-slot {
+  background: rgba(28,20,13,0.9) !important;
+  border-radius: 12px !important;
+  color: #f0e6d8 !important;
+}
+
+body[data-theme="barpub"] .time-slot:hover:not(.unavailable) {
+  background: rgba(38,26,16,0.95) !important;
+  border-color: rgba(245,158,11,0.3) !important;
+}
+
+body[data-theme="barpub"] .time-slot.selected {
+  background: linear-gradient(90deg, #f59e0b, #d4a24c) !important;
+  color: #120a05 !important; font-weight: 600;
+  box-shadow: 0 3px 18px rgba(245,158,11,0.3);
+}
+
+/* === BUTTONS — Warm Amber with Press Animation === */
+
+body[data-theme="barpub"] .btn-primary {
+  background: linear-gradient(90deg, #f59e0b, #d4a24c) !important;
+  color: #120a05 !important; font-weight: 600;
+  border-radius: 999px !important;         /* Pill-shaped for cozy feel */
+  letter-spacing: 0.04em; border: none !important;
+  box-shadow: 
+    0 4px 16px rgba(245,158,11,0.3),
+    0 8px 32px rgba(245,158,11,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.3) !important;   /* Warm shine */
+  transition: all 0.25s cubic-bezier(0.16,1,0.3,1);
+}
+
+body[data-theme="barpub"] .btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 
+    0 8px 24px rgba(245,158,11,0.4),
+    0 16px 48px rgba(245,158,11,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.4) !important;   /* Warm glow */
+}
+
+body[data-theme="barpub"] .btn-primary:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 
+    0 2px 8px rgba(245,158,11,0.3),
+    0 4px 16px rgba(245,158,11,0.2) !important;   /* Press down */
+}
+
+body[data-theme="barpub"] .btn-secondary {
+  background: transparent !important;
+  border: 1px solid rgba(245,158,11,0.35) !important;
+  color: #d4c5b0 !important;
+  border-radius: 999px !important;         /* Pill-shaped */
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  transition: all 0.25s cubic-bezier(0.16,1,0.3,1);
+}
+
+body[data-theme="barpub"] .btn-secondary:hover {
+  background: rgba(28,20,13,0.9) !important;
+  border-color: #f59e0b !important;
+  color: #f0e6d8 !important;
+  transform: translateY(-1px) scale(1.01);
+  box-shadow: 0 4px 16px rgba(245,158,11,0.15), inset 0 1px 0 rgba(255,255,255,0.1) !important;
+}
+
+body[data-theme="barpub"] .btn-secondary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.25) !important;
+}
+
+/* === PROGRESS BAR — Warm Amber Line === */
+
+body[data-theme="barpub"] .progress-fill {
+  background: linear-gradient(90deg, #f59e0b, #d4a24c) !important;
+  box-shadow: 0 2px 12px rgba(245,158,11,0.3);
+}
+
+/* === STEP LABEL — Amber Uppercase === */
+
+body[data-theme="barpub"] .step-label {
+  color: rgba(245,158,11,0.7) !important;
+  letter-spacing: 0.2em; font-size: 0.7rem;
+}
+
+/* === BACK BUTTON — Warm Glass Pill === */
+
+body[data-theme="barpub"] .back-btn {
+  background: rgba(28,20,13,0.9) !important;
+  border-radius: 999px !important;         /* Pill-shaped */
+  color: #d4c5b0 !important;
+  border-color: rgba(245,158,11,0.2) !important;
+}
+
+body[data-theme="barpub"] .back-btn:hover {
+  background: rgba(38,26,16,0.95) !important;
+  color: #f59e0b !important;
+}
+
+/* === CONTACT FORM INPUTS — Dark Warm Fields === */
+
+body[data-theme="barpub"] .contact-form input,
+body.barpub-ambient .contact-form input {
+  background: rgba(28,20,13,0.9) !important;
+  color: #f0e6d8 !important;
+  border-left: 3px solid rgba(245,158,11,0.2) !important;
+  border-radius: 14px !important;         /* Warm rounded */
+}
+
+body[data-theme="barpub"] .contact-form input:focus,
+body.barpub-ambient .contact-form input:focus {
+  border-left-color: #f59e0b !important;
+  box-shadow: 0 0 0 4px rgba(245,158,11,0.15) !important;
+}

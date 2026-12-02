@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Tattoo Scenario Test — Neon Underground Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="./app/styles/main.css?v=test-tattoo-scenario-1">
+<link rel="stylesheet" href="./app/styles/tattoo-premium.css?v=NEON_UNDERGROUND_2">
+<style>
+body { margin: 0; padding: 40px 20px; }
+.test-label { position: fixed; top: 10px; left: 10px; background: #ff1744; color: #fff; padding: 8px 14px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 12px; z-index: 9999; }
+</style>
+</head>
+<body data-theme="tattoo" class="tattoo-ambient">
+
+<div class="test-label">TATTOO SCENARIO TEST — Neon Underground Studio theme active</div>
+
+<div class="flow-screen">
+<div class="flow-container" style="padding: 40px; max-width: 520px; margin: 0 auto;">
+
+<button class="back-btn" data-action="back">← Back to showcase</button>
+
+<h2>Tattoo Consultation Booking</h2>
+
+<div class="progress-bar"><div class="progress-fill" style="width:16%"></div></div>
+<p class="step-label">STEP 1 OF 6</p>
+
+<div class="step-content">
+<h3>Select your service type</h3>
+
+<div class="option-grid" style="grid-template-columns: 1fr;">
+<button class="option-card" data-option-value="tattoo">
+<span class="opt-label">Custom Tattoo Design</span>
+<span class="opt-desc">2-4 hrs • from $300</span>
+</button>
+<button class="option-card" data-option-value="skull">
+<span class="opt-label">Flash Design Selection</span>
+<span class="opt-desc">1-2 hrs • from $150</span>
+</button>
+<button class="option-card selected" data-option-value="rose">
+<span class="opt-label">Cover-Up Consultation</span>
+<span class="opt-desc">45 min • Free consultation</span>
+</button>
+<button class="option-card" data-option-value="flame">
+<span class="opt-label">Touch-Up Session</span>
+<span class="opt-desc">1 hr • from $80</span>
+</button>
+</div>
+
+<p style="margin-top:12px;font-size:0.75rem;color:rgba(184,175,200,0.3);letter-spacing:0.1em;">Hover any card to see neon glow effect</p>
+</div>
+
+<!-- Calendar Section -->
+<div style="margin-top:36px; padding-top:28px; border-top:1px solid rgba(255,23,68,0.15);">
+<h3 style="font-family:'Courier New',monospace; font-size:0.7rem; color:rgba(255,23,68,0.9); text-transform:uppercase; letter-spacing:0.3em;">Select date</h3>
+
+<div class="calendar-week-tabs">
+<button class="week-tab active">Aug 11–17</button>
+<button class="week-tab">Aug 18–24</button>
+</div>
+
+<div class="date-grid">
+<button class="date-cell unavailable" disabled><span class="date-day">MON</span><strong class="date-num">11</strong></button>
+<button class="date-cell"><span class="date-day">TUE</span><strong class="date-num">12</strong></button>
+<button class="date-cell selected"><span class="date-day">WED</span><strong class="date-num">13</strong></button>
+<button class="date-cell"><span class="date-day">THU</span><strong class="date-num">14</strong></button>
+<button class="date-cell unavailable" disabled><span class="date-day">FRI</span><strong class="date-num">15</strong></button>
+</div>
+
+<h3 style="font-family:'Courier New',monospace; font-size:0.7rem; color:rgba(255,23,68,0.9); text-transform:uppercase; letter-spacing:0.3em;">Select time</h3>
+<div class="time-grid">
+<button class="time-slot unavailable" disabled>10:00</button>
+<button class="time-slot">11:00</button>
+<button class="time-slot selected">14:00</button>
+<button class="time-slot">16:00</button>
+<button class="time-slot">18:00</button>
+</div>
+</div>
+
+<!-- Contact Form -->
+<div style="margin-top:28px; padding-top:24px; border-top:1px solid rgba(255,23,68,0.15);">
+<h3 style="font-family:'Courier New',monospace; font-size:0.7rem; color:rgba(255,23,68,0.9); text-transform:uppercase; letter-spacing:0.3em;">Contact info</h3>
+
+<div class="contact-form">
+<label style="display:block;font-size:0.85rem;color:#b8afc8;margin-bottom:6px;">Your name</label>
+<input type="text" placeholder="Alex Mercer">
+
+<label style="display:block;font-size:0.85rem;color:#b8afc8;margin-bottom:6px;">Phone</label>
+<input type="tel" placeholder="+1 (555) 000-0000">
+</div>
+</div>
+
+<!-- Actions -->
+<div class="flow-actions">
+<button class="btn-secondary">Back</button>
+<button class="btn-primary">Next →</button>
+</div>
+
+</div></div>
+
+<script>
+document.body.classList.add('tattoo-ambient');
+console.log('[TEST] Tattoo Neon Underground Studio theme loaded. Body:', document.body.getAttribute('data-theme'));
+</script>
+</body>
+</html>
